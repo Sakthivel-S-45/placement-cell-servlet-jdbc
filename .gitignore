@@ -19,3 +19,4 @@ WebContent/WEB-INF/lib/mysql-connector-j-*.jar
 .DS_Store
 Thumbs.db
 *.log
+src/main/java/db.properties

@@ -26,27 +26,32 @@ public class SignupServlet extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
 
-        User u = new User(
-                request.getParameter("username"),
-                request.getParameter("password"),
-                request.getParameter("email"));
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+        String email    = request.getParameter("email");
 
-        out.println("<html><head><link rel='stylesheet' href='css/style.css'></head><body>");
+        out.println("<html><head><title>Sign-up Result</title>");
+        out.println("<link rel='stylesheet' href='css/style.css'></head><body>");
+
         try {
-            boolean ok = new UserDAO().register(u);
+            boolean ok = new UserDAO().register(new User(username, password, email));
+
             if (ok) {
                 out.println("<h2>Sign-up successful</h2>");
-                out.println("<a href='login.html'>Go to login</a>");
+                out.println("<p><a href='login.html'>Go to login</a></p>");
             } else {
-                out.println("<h2>Username already exists</h2>");
-                out.println("<a href='signup.html'>Try another username</a>");
+                out.println("<h2 style='color:red'>Username already exists</h2>");
+                out.println("<p><a href='signup.html'>Try another username</a></p>");
             }
         } catch (SQLException e) {
-            out.println("<h2>Database error. Please try again later.</h2>");
+            // Show the real error so it is easy to diagnose
+            out.println("<h2 style='color:red'>Database error: " + e.getMessage() + "</h2>");
+            out.println("<p><a href='signup.html'>Back to sign-up</a></p>");
+            e.printStackTrace();
         }
 
         out.println("<hr>");
-        out.println("<p> Server Time: " + new Date() + "</p>");
+        out.println("<p>| Server Time: " + new Date() + "</p>");
         out.println("</body></html>");
     }
 
