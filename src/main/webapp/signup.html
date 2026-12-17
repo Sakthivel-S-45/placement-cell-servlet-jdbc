@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Candidate Sign-up</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<h2>Placement Cell - Sign-up</h2>
+
+<form action="SignupServlet" method="post">
+    <p>Username: <input type="text" name="username" pattern="[A-Za-z0-9]+" required></p>
+    <p>Email: <input type="email" name="email" required></p>
+    <p>Password: <input type="password" name="password" required></p>
+    
+    <input type="submit" value="Sign up">
+</form>
+
+<p><a href="login.html">Already registered? Login</a></p>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Copy this file to db.properties and fill in your own values.
+# db.properties is ignored by Git and must NOT be uploaded.
+db.url=jdbc:mysql://localhost:3306/kce_wad?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=root
+db.password=YOUR_DB_PASSWORD

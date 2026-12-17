@@ -1,0 +1,18 @@
+# Eclipse settings and build output (regenerated automatically)
+.settings/
+.metadata/
+bin/
+build/
+*.class
+*.launch
+
+# Secrets: never upload the real database password
+src/db.properties
+
+# MySQL driver: large file, download it again (see README)
+WebContent/WEB-INF/lib/mysql-connector-j-*.jar
+
+# Operating system and editor junk
+.DS_Store
+Thumbs.db
+*.log

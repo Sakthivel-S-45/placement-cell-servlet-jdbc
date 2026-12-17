@@ -1,0 +1,369 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ============ Design tokens ============ */
+:root {
+    --primary: #6366f1;
+    --primary-2: #8b5cf6;
+    --accent: #06b6d4;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --surface: rgba(255, 255, 255, 0.72);
+    --border: rgba(148, 163, 184, 0.35);
+    --danger: #e11d48;
+    --radius: 20px;
+    --shadow: 0 24px 60px -18px rgba(49, 46, 129, 0.25);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #e2e8f0;
+        --muted: #94a3b8;
+        --surface: rgba(15, 23, 42, 0.7);
+        --border: rgba(148, 163, 184, 0.18);
+        --shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.7);
+    }
+    body {
+        background:
+            radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.35) 0%, transparent 40%),
+            radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.25) 0%, transparent 40%),
+            linear-gradient(135deg, #0b1020, #111827 60%, #0c1a24);
+    }
+}
+
+/* ============ Base ============ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
+    color: var(--ink);
+    margin: 0;
+    min-height: 100vh;
+    padding: 56px 20px;
+    line-height: 1.6;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(165, 180, 252, 0.55) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(103, 232, 249, 0.45) 0%, transparent 40%),
+        linear-gradient(135deg, #eef2ff, #f8fafc 60%, #ecfeff);
+    background-attachment: fixed;
+}
+
+/* ============ Cards ============ */
+body > h2,
+body > form,
+body > table,
+body > p {
+    max-width: 820px;
+    margin: 0 auto 22px;
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+body > h2 {
+    padding: 22px 30px;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: 0;
+}
+
+body > h2:not([style]) {
+    border-bottom: none;
+}
+
+body > form { padding: 34px 36px; }
+
+body > table { overflow: hidden; }
+
+body > p {
+    padding: 14px 22px;
+    text-align: center;
+}
+
+/* Staggered entrance for each block */
+body > *:nth-child(2) { animation-delay: 0.08s; }
+body > *:nth-child(3) { animation-delay: 0.16s; }
+body > *:nth-child(4) { animation-delay: 0.24s; }
+body > *:nth-child(5) { animation-delay: 0.32s; }
+
+hr {
+    display: none;
+}
+
+/* ============ Forms ============ */
+form p {
+    margin: 18px 0;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    max-width: 380px;
+    padding: 11px 14px;
+    margin-top: 6px;
+    font: inherit;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #a5b4fc;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+    transform: translateY(-1px);
+}
+
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+}
+
+input[type="submit"] {
+    margin-top: 14px;
+    padding: 12px 30px;
+    font: inherit;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px -8px rgba(99, 102, 241, 0.6);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px -10px rgba(99, 102, 241, 0.7);
+}
+
+input[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* ============ Tables ============ */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+th {
+    padding: 16px 18px;
+    text-align: left;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+}
+
+td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:nth-child(even) td {
+    background: rgba(99, 102, 241, 0.04);
+}
+
+tr:hover td {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+/* Delete link as a soft red pill */
+td a[href^="DeleteServlet"] {
+    display: inline-block;
+    padding: 5px 14px;
+    font-size: 0.85rem;
+    color: var(--danger);
+    background: rgba(225, 29, 72, 0.1);
+    border: 1px solid rgba(225, 29, 72, 0.25);
+    border-radius: 999px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+td a[href^="DeleteServlet"]:hover {
+    background: rgba(225, 29, 72, 0.2);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+/* ============ Links ============ */
+a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--primary-2);
+    text-decoration: underline;
+}
+
+/* ============ Error message (matches style='color:red' in LoginServlet) ============ */
+h2[style*="red"] {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: var(--danger);
+    color: var(--danger);
+    border: 1px solid #fecdd3;
+    padding: 14px 20px;
+    animation: rise 0.5s ease both, shake 0.5s ease 0.2s;
+}
+
+/* ============ Footer (the mandatory register number line) ============ */
+body > p:last-child {
+    font-size: 0.82rem;
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    margin-top: 36px;
+    letter-spacing: 0.02em;
+}
+
+/* ============ Animations ============ */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-6px); }
+    40%      { transform: translateX(6px); }
+    60%      { transform: translateX(-4px); }
+    80%      { transform: translateX(3px); }
+}
+
+/* Respect users who turn off motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============ Small screens ============ */
+@media (max-width: 600px) {
+    body { padding: 24px 12px; }
+    body > form { padding: 24px 20px; }
+    body > h2 { font-size: 1.5rem; padding: 18px 20px; }
+    th, td { padding: 10px 12px; font-size: 0.9rem; }
+}
+
+/* ============ Even alignment ============ */
+
+/* Every card has the same width, left edge, and spacing */
+body > * {
+    width: 100%;
+    max-width: 820px;
+    margin-top: 0;
+    margin-bottom: 22px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Labels and inputs sit in two fixed columns */
+form p {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    font-weight: 600;
+}
+
+form p input,
+form p select,
+form p textarea {
+    width: 100%;
+    max-width: none;
+    margin-top: 0;
+}
+
+/* Submit button lines up with the input column */
+form > input[type="submit"] {
+    display: block;
+    margin-top: 8px;
+    margin-left: 162px;   /* 150px label column + 12px gap */
+}
+
+/* Red border only after the user has interacted with the field */
+input:user-invalid {
+    border-color: var(--danger);
+}
+
+/* On small screens, stack label above input */
+@media (max-width: 600px) {
+    form p {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+    form > input[type="submit"] {
+        margin-left: 0;
+    }
+}
+
+/* Typed text is always dark on the light input background */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    color: #0f172a;
+    background: #ffffff;
+    -webkit-text-fill-color: #0f172a;
+    caret-color: #0f172a;
+}

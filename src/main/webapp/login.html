@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Candidate Sign-up</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<h2>Placement Cell - Login</h2>
+<script>
+    document.getElementById('showPwd').addEventListener('change', function () {
+        document.getElementById('pwd').type = this.checked ? 'text' : 'password';
+    });
+</script>
+
+<form action="LoginServlet" method="post">
+    <p>Username: <input type="text" name="username" required></p>
+    <p>Password: <input type="password" id="pwd" name="password" required></p>
+    <input type="submit" value="Login">
+</form>
+
+<p><a href="signup.html">New candidate? Sign up</a></p>
+</body>
+</html>
