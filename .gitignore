@@ -1,15 +1,18 @@
-# Eclipse settings and build output (regenerated automatically)
+# Eclipse settings and build output
 .settings/
 .metadata/
 bin/
 build/
+target/
 *.class
 *.launch
 
 # Secrets: never upload the real database password
 src/db.properties
+src/main/resources/db.properties
 
 # MySQL driver: large file, download it again (see README)
+src/main/webapp/WEB-INF/lib/mysql-connector-j-*.jar
 WebContent/WEB-INF/lib/mysql-connector-j-*.jar
 
 # Operating system and editor junk
